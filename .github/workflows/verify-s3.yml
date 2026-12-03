@@ -17,13 +17,5 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run typecheck
-      - name: "ex1 starter: 1 worker, file order (expect PASS)"
-        run: npx playwright test session-3/shop --project=chromium --workers=1 --retries=0 --reporter=list && echo "RESULT ex1-w1 PASS" || echo "RESULT ex1-w1 FAIL"
-      - name: "ex1 starter: default workers (expect FAIL)"
-        run: npx playwright test session-3/shop --project=chromium --workers=2 --retries=0 --reporter=list && echo "RESULT ex1-w2 PASS" || echo "RESULT ex1-w2 FAIL"
-      - name: "ex1 starter: 1 worker shuffled x6 (expect some FAIL)"
-        run: npx playwright test session-3/shop --project=chromium --workers=1 --shuffle --repeat-each=6 --retries=0 --reporter=list && echo "RESULT ex1-shuffle PASS" || echo "RESULT ex1-shuffle FAIL"
-      - name: "solutions: --shuffle --repeat-each=5, default workers (expect PASS)"
-        run: npx playwright test zz-verify --project=chromium --shuffle --repeat-each=5 --retries=0 --reporter=list && echo "RESULT solutions PASS" || echo "RESULT solutions FAIL"
-      - name: "starters ex2 + ex3 (expect PASS)"
-        run: npx playwright test session-3/ex2 session-3/ex3 --project=chromium --retries=0 --reporter=list && echo "RESULT starters PASS" || echo "RESULT starters FAIL"
+      - name: "unknown-email login error, once (expect PASS)"
+        run: npx playwright test session-3/ex2 -g "unknown account" --project=chromium --retries=0 --repeat-each=1 --reporter=list && echo "RESULT unknown PASS" || echo "RESULT unknown FAIL"

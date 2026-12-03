@@ -24,9 +24,11 @@ test.describe('page objects', () => {
     await expect(page.getByRole('heading', { name: 'My account' })).toBeVisible();
   });
 
-  test('wrong password shows an error and stays on the login page', async ({ page }) => {
+  // Uses an email that doesn't exist on purpose: Toolshop locks a real account after
+  // too many failed logins, and the whole cohort shares these accounts.
+  test('unknown account shows an error and stays on the login page', async ({ page }) => {
     await page.goto('/auth/login');
-    await page.getByLabel('Email address').fill('customer@practicesoftwaretesting.com');
+    await page.getByLabel('Email address').fill('nobody@example.com');
     await page.getByPlaceholder('Your password').fill('not-the-password');
     await page.getByRole('button', { name: 'Login' }).click();
 
