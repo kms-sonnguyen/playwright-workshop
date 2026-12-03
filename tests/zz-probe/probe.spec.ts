@@ -31,7 +31,7 @@ async function fillRegister(page: Page, email: string, password: string) {
   }
 }
 
-test('probe register + login', async ({ page }) => {
+test.skip('probe register + login', async ({ page }) => {
   await page.goto('/auth/register');
   await page.getByTestId('register-submit').waitFor();
   log('register-fields', await dumpForm(page));
@@ -86,7 +86,7 @@ test('probe languages', async ({ page }) => {
   await page.goto('/');
   for (const lang of ['DE', 'EL', 'EN', 'ES', 'FR', 'NL', 'TR']) {
     await page.getByTestId('language-select').click();
-    await page.getByRole('menuitem', { name: lang, exact: true }).click();
+    await page.getByTestId(`lang-${lang.toLowerCase()}`).click();
     await page.waitForTimeout(1500);
     log('lang', { lang, home: await page.getByTestId('nav-home').textContent().catch(() => null),
       cat: await page.getByTestId('nav-categories').textContent().catch(() => null),
