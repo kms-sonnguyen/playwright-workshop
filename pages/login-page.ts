@@ -12,9 +12,10 @@ export class LoginPage {
 
   constructor(private readonly page: Page) {
     // TODO: replace these placeholders with the real locators (labels first, see the locator ladder).
-    //       Watch out: a "Forgot your Password?" link also matches the label 'Password'.
+    //       Watch out: getByLabel('Password') also matches the "Forgot your Password?" link.
+    //       When a label is ambiguous, go one rung down the ladder.
     this.email = page.getByLabel('TODO');
-    this.password = page.getByLabel('TODO');
+    this.password = page.getByPlaceholder('TODO');
     this.submit = page.getByRole('button', { name: 'TODO' });
   }
 
