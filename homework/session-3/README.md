@@ -1,6 +1,7 @@
 # Session 3 homework — page objects, a fresh account per test, and a data-driven test
 
-**Due:** 48 hours before Session 4
+**Due:** 00:00 (midnight, Vietnam time, UTC+7) at the start of the day before Session 4.
+Example: Session 4 on Thu 10 Dec → due 00:00 Wed 9 Dec, so your last commit must be in by the end of Tue 8 Dec.
 **Submit:** a pull request from branch `hw/s3` (see the course README)
 **Time:** about 3–4 hours
 
