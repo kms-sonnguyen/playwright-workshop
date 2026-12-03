@@ -4,7 +4,7 @@ import { shopState } from './shop-state';
 // Session 3 · Exercise 1 — find the order dependency.
 //
 // This suite only passes on one worker, with the tests in the "right" order. Anywhere else it fails.
-//   1. Change test.describe.fixme to test.describe below.
+//   1. Change test.describe to test.describe below.
 //   2. Run it with one worker, then the default, then in random order:
 //        npx playwright test session-3/shop --project=chromium --workers=1
 //        npx playwright test session-3/shop --project=chromium
@@ -14,7 +14,7 @@ import { shopState } from './shop-state';
 //   4. Fix it: every test sets up what it needs itself (a beforeEach is fine). Delete shop-state.ts.
 //   5. Prove it: the suite passes 5 times in a row with --shuffle --repeat-each=5.
 
-test.describe.fixme('shop', () => {
+test.describe('shop', () => {
   test('product page shows the name of the product you opened', async ({ page }) => {
     await page.goto('/');
     await page.getByTestId('product-name').filter({ hasText: 'Thor Hammer' }).click();

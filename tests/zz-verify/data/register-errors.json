@@ -1,0 +1,6 @@
+[
+  { "field": "email", "value": "", "errorTestId": "email-error", "message": "Email is required" },
+  { "field": "email", "value": "not-an-email", "errorTestId": "email-error", "message": "Email format is invalid" },
+  { "field": "password", "value": "abc", "errorTestId": "password-error", "message": "Password must be minimal 6 characters long" },
+  { "field": "first-name", "value": "", "errorTestId": "first-name-error", "message": "First name is required" }
+]
