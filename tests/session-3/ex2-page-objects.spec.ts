@@ -17,7 +17,7 @@ test.describe('page objects', () => {
   test('customer can log in and sees their account page', async ({ page }) => {
     await page.goto('/auth/login');
     await page.getByLabel('Email address').fill('customer@practicesoftwaretesting.com');
-    await page.getByLabel('Password').fill('welcome01');
+    await page.getByLabel('Password', { exact: true }).fill('welcome01');
     await page.getByRole('button', { name: 'Login' }).click();
 
     await expect(page).toHaveURL(/\/account$/);
@@ -27,7 +27,7 @@ test.describe('page objects', () => {
   test('wrong password shows an error and stays on the login page', async ({ page }) => {
     await page.goto('/auth/login');
     await page.getByLabel('Email address').fill('customer@practicesoftwaretesting.com');
-    await page.getByLabel('Password').fill('not-the-password');
+    await page.getByLabel('Password', { exact: true }).fill('not-the-password');
     await page.getByRole('button', { name: 'Login' }).click();
 
     await expect(page.getByTestId('login-error')).toContainText('Invalid email or password');
@@ -37,7 +37,7 @@ test.describe('page objects', () => {
   test('logged-in customer can add a product to the cart', async ({ page }) => {
     await page.goto('/auth/login');
     await page.getByLabel('Email address').fill('customer2@practicesoftwaretesting.com');
-    await page.getByLabel('Password').fill('welcome01');
+    await page.getByLabel('Password', { exact: true }).fill('welcome01');
     await page.getByRole('button', { name: 'Login' }).click();
     await expect(page.getByRole('heading', { name: 'My account' })).toBeVisible();
 

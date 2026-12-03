@@ -11,7 +11,8 @@ export class LoginPage {
   readonly submit: Locator;
 
   constructor(private readonly page: Page) {
-    // TODO: replace these placeholders with the real locators (labels first, see the locator ladder)
+    // TODO: replace these placeholders with the real locators (labels first, see the locator ladder).
+    //       Watch out: a "Forgot your Password?" link also matches the label 'Password'.
     this.email = page.getByLabel('TODO');
     this.password = page.getByLabel('TODO');
     this.submit = page.getByRole('button', { name: 'TODO' });
