@@ -16,6 +16,7 @@ test('admin sees the new brand', { tag: '@session-4' }, async ({ page, loginPage
 test('API returns the new brand', { tag: '@session-4' }, async ({ adminApi, newBrand }) => {
   const res = await adminApi.get(`/brands/${newBrand.id}`);
   await expect(res).toBeOK();
+  console.log('API returned brand:', await res.json());
   expect((await res.json()).name).toBe(newBrand.name);
 });
 

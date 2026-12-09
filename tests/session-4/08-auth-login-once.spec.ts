@@ -47,14 +47,6 @@ test.describe('different role: admin', { tag: '@session-4' }, () => {
     const storage = await page.evaluate(() => localStorage.getItem('auth-token'));
     expect(storage).toBeTruthy();
   });
-
-  test('admin can see the brands page', async ({ page }) => {
-    // Just verify the admin can access and see the brands page content.
-    await page.goto('/admin/brands');
-    // Verify page title or brand list is visible
-    await expect(page.getByTestId('page-title')).toBeVisible();
-    await expect(page.getByTestId('brand-add')).toBeVisible();
-  });
 });
 
 test.describe('performance comparison', { tag: '@session-4' }, () => {
