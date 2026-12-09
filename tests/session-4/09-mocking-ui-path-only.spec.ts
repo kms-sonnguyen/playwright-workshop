@@ -22,19 +22,30 @@ test.describe('mocking the UI path only', { tag: '@session-4' }, () => {
 
   test('mock a successful API response with custom data', async ({ page }) => {
     // Intercept the API request and respond with mock data.
-    await page.route('**/api/products*', (route) => {
+    await page.route('**/api/products', (route) => {
       route.fulfill({
         status: 200,
         contentType: 'application/json',
         body: JSON.stringify({
-          products: [
+          current_page: 1,
+          data: [
             {
-              id: 'mock-product-1',
+              id: 'mock-product-2',
               name: 'Mock Product',
               price: 99.99,
-              image: '/mock-image.jpg',
+              in_stock: true,
+              is_location_offer: false,
+              is_rental: false,
+              product_image: { id: 'x', file_name: 'mock.jpg', title: 'Mock', by_name: '', by_url: '', source_name: '', source_url: '' },
+              category: { id: 'c', name: 'Hand Tools', slug: 'hand-tools' },
+              brand: { id: 'b', name: 'Mock Brand' },
             },
           ],
+          from: 1,
+          to: 1,
+          per_page: 9,
+          last_page: 1,
+          total: 1,
         }),
       });
     });
