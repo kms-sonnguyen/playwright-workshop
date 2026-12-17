@@ -1,7 +1,7 @@
 // Slides "Layered tests, both ways".
 //   Seed via API → verify in UI   (precondition: fast setup, test what the user sees)
 //   Act in UI   → verify via API  (postcondition: was it really saved?)
-import { test, expect, unique } from './fixtures';
+import { test, expect, unique, type Brand } from './fixtures';
 
 test.use({ storageState: 'playwright/.auth/admin.json' }); // from Session 4's setup project
 
@@ -22,10 +22,14 @@ test('a brand created in the UI is saved on the server', { tag: '@session-5' }, 
   await expect(page.getByTestId('brand-saved')).toBeVisible();
 
   // Postcondition through the API: the server really has it, with the right slug.
-  const res = await adminApi.get('/brands/search', { params: { q: name } });
+  // /brands/search is a fuzzy search: "UI Brand <id>" can also return other tests' brands
+  // (it did in CI, with parallel workers). Search for the unique id, then keep only our slug.
+  const res = await adminApi.get('/brands/search', { params: { q: id } });
   await expect(res).toBeOK();
-  const found = await res.json();
-  expect(found).toEqual([expect.objectContaining({ name, slug: `ui-brand-${id}` })]);
+  const ours = (await res.json() as Brand[]).filter((b) => b.slug === `ui-brand-${id}`);
 
-  await adminApi.delete(`/brands/${found[0].id}`); // clean up
+  // Clean up before asserting, so a failed assertion doesn't leave the brand behind.
+  for (const b of ours) await adminApi.delete(`/brands/${b.id}`);
+
+  expect(ours).toEqual([expect.objectContaining({ name, slug: `ui-brand-${id}` })]);
 });
