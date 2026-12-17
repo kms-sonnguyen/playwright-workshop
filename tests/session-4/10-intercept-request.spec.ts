@@ -39,8 +39,8 @@ test.describe('intercept requests and mock responses', { tag: '@session-4' }, ()
 
   test('intercept and mock product listing API', async ({ page }) => {
     // Intercept GET requests to fetch products
-    await page.route('**/api/products*', (route) => {
-      route.fulfill({
+    await page.route('**/api/products*', async (route) => {
+      await route.fulfill({
         status: 200,
         contentType: 'application/json',
         body: JSON.stringify({

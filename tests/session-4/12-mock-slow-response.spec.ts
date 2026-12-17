@@ -11,7 +11,7 @@ test.describe('mock slow responses', { tag: '@session-4' }, () => {
       // Wait longer than Playwright's default timeout.
       await new Promise((resolve) => setTimeout(resolve, 60000)); // 60 seconds
 
-      route.fulfill({
+      await route.fulfill({
         status: 200,
         contentType: 'application/json',
         body: JSON.stringify({ products: [] }),

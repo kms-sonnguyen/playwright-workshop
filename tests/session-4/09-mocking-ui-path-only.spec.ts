@@ -7,8 +7,8 @@ test.describe('mocking the UI path only', { tag: '@session-4' }, () => {
   test('intercept API and mock successful product search', async ({ page }) => {
     // Before navigating, tell Playwright to intercept requests matching a pattern
     // and respond with a mocked payload instead.
-    await page.route('**/api/products*', (route) => {
-      route.abort('blockedbyclient');
+    await page.route('**/api/products*', async (route) => {
+      await route.abort('blockedbyclient');
     });
 
     // Now navigate. The page will load, but API calls to fetch products will be blocked.
@@ -22,8 +22,8 @@ test.describe('mocking the UI path only', { tag: '@session-4' }, () => {
 
   test('mock a successful API response with custom data', async ({ page }) => {
     // Intercept the API request and respond with mock data.
-    await page.route('**/api/products', (route) => {
-      route.fulfill({
+    await page.route('**/api/products', async (route) => {
+      await route.fulfill({
         status: 200,
         contentType: 'application/json',
         body: JSON.stringify({
@@ -57,10 +57,10 @@ test.describe('mocking the UI path only', { tag: '@session-4' }, () => {
     await expect(page.getByText('Mock Product')).toBeVisible();
   });
 
-  test('test UI error handling with mocked error response', async ({ page }) => {
+  test('UI error handling with mocked error response', async ({ page }) => {
     // Mock an error response (500 Server Error).
-    await page.route('**/api/products*', (route) => {
-      route.fulfill({
+    await page.route('**/api/products*', async (route) => {
+      await route.fulfill({
         status: 500,
         contentType: 'application/json',
         body: JSON.stringify({ error: 'Server error' }),
