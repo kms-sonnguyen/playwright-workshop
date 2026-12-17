@@ -8,12 +8,13 @@ test('product list timing', { tag: '@session-5' }, async ({ request }, testInfo)
   await expect(res).toBeOK();
 
   const t = res.timing();
+  const ms = (n: number) => Math.round(n); // whole milliseconds read better in a table
   const breakdown = {
-    dns: t.domainLookupEnd - t.domainLookupStart,
-    connect: t.connectEnd - t.connectStart,
-    waitingForServer: t.responseStart - t.requestStart, // time to first byte
-    download: t.responseEnd - t.responseStart,
-    total: t.responseEnd,
+    dns: ms(t.domainLookupEnd - t.domainLookupStart),
+    connect: ms(t.connectEnd - t.connectStart),
+    waitingForServer: ms(t.responseStart - t.requestStart), // time to first byte
+    download: ms(t.responseEnd - t.responseStart),
+    total: ms(t.responseEnd),
   };
   console.table(breakdown);
   await testInfo.attach('timing', { body: JSON.stringify(breakdown, null, 2), contentType: 'application/json' });
