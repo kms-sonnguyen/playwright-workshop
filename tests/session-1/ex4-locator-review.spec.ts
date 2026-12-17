@@ -11,14 +11,13 @@ import { test, expect } from '@playwright/test';
 //   3. If a CSS locator really is the best option somewhere, keep it and add a comment saying why.
 //   4. Swap with a neighbour and review each other's version using docs/review-checklist.md.
 
-test('search for saw shows the two saws', async ({ page }) => {
+test('the Hand Saw category shows only the wood saw', async ({ page }) => {
   await page.goto('/');
 
-  await page.locator('form .input-group > input.form-control').fill('saw');
-  await page.locator('form .input-group > button.btn-secondary').click();
+  await page.locator('#filters > fieldset:first-of-type > div.checkbox:first-of-type ul div:nth-child(3) input').check();
 
-  await expect(page.locator('h3 > span')).toHaveText('saw');
-  await expect(page.locator('.card-title')).toHaveText(['Wood Saw', 'Circular Saw']);
+  await expect(page.locator('#filters > fieldset:first-of-type > div.checkbox:first-of-type ul div:nth-child(3) input')).toBeChecked();
+  await expect(page.locator('.card-title')).toHaveText(['Wood Saw']);
 });
 
 test('first product page lets you change the quantity', async ({ page }) => {
