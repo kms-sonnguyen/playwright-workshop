@@ -29,6 +29,12 @@ objects as you need them.
 
 Use `test.step` for the steps. Clean up the brand and category **even if the test fails**.
 
+> **Watch out:** try steps 3–4 by hand first. A plain reload may still show the **old** price, and after step 6
+> the deleted product may still be on screen, for up to 2 minutes. Look at the `Cache-Control` header of
+> `GET /products/<id>` in DevTools to see why. Then decide how your test checks what a shopper *arriving now* sees
+> (hint: a new browser context starts with an empty cache), and explain your choice in one or two sentences in your
+> PR description.
+
 ### HW5-02 — Profile changes travel both ways
 
 | | |
@@ -42,6 +48,9 @@ Use `test.step` for the steps. Clean up the brand and category **even if the tes
 |---|---|
 | **Steps** | 1. **API:** register a new customer. <br> 2. **UI:** log in, add two different products to the cart (one of them with quantity 2), and check out with a payment method of your choice. Note the total shown in the cart. <br> 3. **API:** list the customer's invoices. <br> 4. **UI:** open that invoice under **My invoices**. |
 | **Expected result** | After step 3 the customer has exactly one invoice. Its lines have the products, quantities and prices you bought, and its total equals the cart total from step 2. After step 4 the invoice page shows the same invoice number, total and payment method as the API. |
+
+> Check out by hand first. The billing address step needs a **house number**, and it fills in the street and
+> city by itself from the postal code. The payment step asks you to confirm before the order is placed.
 
 ### HW5-04 — Favourites, both directions
 
