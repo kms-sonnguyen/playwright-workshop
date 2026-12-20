@@ -69,7 +69,7 @@ VS Code: Command Palette, MCP: List Servers, then Start playwright and Restart p
 If the planner says "Project toolshop-seed not found", an old playwright-test process is still running: reload the window or restart the session.
 
 5. Check the setup. Ask the planner to call planner_setup_page with project toolshop-seed and seed products/toolshop/seed.spec.ts. It must answer "Paused at end of test. ready for interaction".
-Then run a workflow: .github/agents/user-stories/QAEnd2EndDemoPromptFile-SCRUM-101.md (happy-path demo, 5–10 minutes) or QAEnd2EndPromptFile.md (full SCRUM-102 run).
+Then run a workflow: .github/agents/user-stories/QAEnd2EndWorkflowDemoPromptFile-SCRUM-101.md (happy-path demo, 5–10 minutes) or QAEnd2EndPromptFile.md (full SCRUM-102 run).
 Never commit .mcp.json: it can hold tokens (for example a GitHub MCP server).
 Project layout
 playwright-workshop/

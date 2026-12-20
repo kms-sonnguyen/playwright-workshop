@@ -5,7 +5,7 @@
 | **Date** | 2026-12-19, run 2: 14:27–14:30 UTC (run 1: 13:59–14:02 UTC) |
 | **Environment** | http://45.77.169.70:4200 (Toolshop), Chromium (Desktop Chrome), Playwright 1.66.1 |
 | **Plan** | [specs/toolshop-checkout-demo-test-plan.md](../specs/toolshop-checkout-demo-test-plan.md) |
-| **Prompt** | [QAEnd2EndDemoPromptFile-SCRUM-101.md](../.github/agents/user-stories/QAEnd2EndDemoPromptFile-SCRUM-101.md) |
+| **Prompt** | [QAEnd2EndWorkflowDemoPromptFile-SCRUM-101.md](../.github/agents/user-stories/QAEnd2EndWorkflowDemoPromptFile-SCRUM-101.md) |
 
 ## AC → TC → file
 | AC | TC | File |
