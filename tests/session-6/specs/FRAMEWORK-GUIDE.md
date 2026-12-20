@@ -766,7 +766,7 @@ The planner, generator and healer agents (`.github/agents/playwright-test-*.agen
 | Prompt file | Story | Scope |
 |---|---|---|
 | `QAEnd2EndPromptFile.md` | SCRUM-102 | full checkout: negative and edge cases, both browsers |
-| `QAEnd2EndDemoPromptFile-SCRUM-101.md` | SCRUM-101 | happy path only, Chromium, one order, 5–10 minutes |
+| `QAEnd2EndWorkflowDemoPromptFile-SCRUM-101.md` | SCRUM-101 | happy path only, Chromium, one order, 5–10 minutes |
 
 - **Planner**: explores the app from the seed `products/toolshop/seed.spec.ts` (project `toolshop-seed`) and saves the plan in `specs/<feature>-test-plan.md`, mapping each scenario to its spec file.
 - **Generator**: writes specs that use the fixture, the registry and `CheckoutFlow`. It adds a page, flow method or template only when nothing existing fits, and adds the `// spec:` and `// seed:` header lines.
