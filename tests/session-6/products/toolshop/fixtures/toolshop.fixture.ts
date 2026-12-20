@@ -28,6 +28,7 @@ export type Catalogue = {
 };
 
 type ToolshopFixtures = {
+  toolshopProjectGuard: void;
   checkout: CheckoutFlow;
   catalogue: Catalogue;
   uniqueId: string;
@@ -42,6 +43,17 @@ let catalogueCache: Promise<Product[]> | undefined;
 const base = mergeTests(network, createUiTest(pagesRegistry), capture);
 
 export const test = base.extend<ToolshopFixtures>({
+  // Toolshop specs run only in the toolshop-<suffix> projects of this folder's config. Under another
+  // config (the course repo's root playwright.config.ts, whose testDir also covers this folder) they
+  // are skipped, so a plain CI run neither needs .env nor places orders on the shared Toolshop.
+  toolshopProjectGuard: [
+    async ({}, use, testInfo) => {
+      testInfo.skip(!testInfo.project.name.startsWith('toolshop-'), `not a toolshop project: ${testInfo.project.name}`);
+      await use();
+    },
+    { auto: true },
+  ],
+
   // A missing BASE_URL stops the test here, naming the key (projects.ts tolerates it for preflight).
   baseURL: async ({ baseURL }, use) => {
     await use(baseURL ?? GlobalVars.BASE_URL);

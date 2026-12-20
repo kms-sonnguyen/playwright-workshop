@@ -14,6 +14,9 @@ test('tag lint: every scenario test has its tags and jira/ac/tc annotations', ({
   const projects = PRODUCTS.flatMap((p) => p.projects.map((project) => ({ product: p.name, name: project.name ?? '' }))).filter(
     (p) => !rules.unlintedProjects.includes(p.name),
   );
+  // Another config (the course repo's root playwright.config.ts) does not define the product projects.
+  const configured = new Set(testInfo.config.projects.map((p) => p.name));
+  test.skip(!projects.every((p) => configured.has(p.name)), 'the running config does not define the product projects');
   // List with the same config file this run uses (playwright.config.ts here, playwright.toolshop.config.ts in the course repo).
   const config = testInfo.config.configFile ? ['--config', testInfo.config.configFile] : [];
   const output = execFileSync('npx', ['playwright', 'test', '--list', '--reporter=json', ...config, ...projects.flatMap((p) => ['--project', p.name])], {
