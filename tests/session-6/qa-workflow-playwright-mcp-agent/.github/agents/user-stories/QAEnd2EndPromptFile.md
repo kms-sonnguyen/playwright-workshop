@@ -8,7 +8,7 @@ This prompt guides you through a complete 7-step QA workflow using MCP servers a
 
 | Artifact | Path |
 |----------|------|
-| User story | `.github/agents/user-stories/SCRUM-102-toolshop-checkout.md` |
+| User story | `.github/agents/user-stories/SCRUM-102-toolshop-checkout-story.md` |
 | Test plan | `specs/toolshop-checkout-test-plan.md` |
 | Automation scripts (TypeScript) | `products/toolshop/` (specs in `products/toolshop/specs/`; framework: `specs/FRAMEWORK-GUIDE.md`, skill `.github/skills/toolshop-playwright-framework/`) |
 | Test report | `reports/SCRUM-102-checkout-test-report.md` |
@@ -24,7 +24,7 @@ This prompt guides you through a complete 7-step QA workflow using MCP servers a
 **Prompt:**
 ```
 I need to start a new testing workflow. Please read the user story from the file:
-.github/agents/user-stories/SCRUM-102-toolshop-checkout.md
+.github/agents/user-stories/SCRUM-102-toolshop-checkout-story.md
 
 Summarize the key requirements, acceptance criteria (AC1–AC6, including AC3a Guest Checkout),
 business rules, known issues and testing scope.
@@ -129,7 +129,7 @@ Now I need to create automated test scripts using the playwright-test-generator 
 Please review:
 1. Test plan from: specs/toolshop-checkout-test-plan.md (for test scenarios and steps)
 2. Exploratory testing results from Step 3 (for actual element selectors and UI insights)
-3. The Technical Notes in .github/agents/user-stories/SCRUM-102-toolshop-checkout.md
+3. The Technical Notes in .github/agents/user-stories/SCRUM-102-toolshop-checkout-story.md
 
 Using insights from the manual exploratory testing:
 - Leverage the element selectors and locators that were successfully used in Step 3
@@ -311,7 +311,7 @@ Please perform the following Git operations:
    Do all work on qa/s6 and do not commit or push to main or to any other branch.
 
 3. Stage only these test artifacts:
-   - .github/agents/user-stories/SCRUM-102-toolshop-checkout.md
+   - .github/agents/user-stories/SCRUM-102-toolshop-checkout-story.md
    - specs/toolshop-checkout-test-plan.md
    - products/toolshop/ and products/index.ts
    - shared/ and scripts/unit/ (the framework, see specs/FRAMEWORK-GUIDE.md)
@@ -371,7 +371,7 @@ Please perform the following Git operations:
 I want to demonstrate a complete end-to-end QA workflow using natural language and MCP servers.
 
 STEP 1 - READ USER STORY:
-First, read the user story from: .github/agents/user-stories/SCRUM-102-toolshop-checkout.md
+First, read the user story from: .github/agents/user-stories/SCRUM-102-toolshop-checkout-story.md
 Provide a brief summary of what needs to be tested.
 
 STEP 2 - CREATE TEST PLAN:

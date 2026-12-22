@@ -9,7 +9,7 @@ This is a short version of [QAEnd2EndPromptFile.md](QAEnd2EndPromptFile.md) for 
 
 | Artifact | Path |
 |----------|------|
-| User story | `.github/agents/user-stories/SCRUM-101-toolshop-checkout-demo.md` |
+| User story | `.github/agents/user-stories/SCRUM-101-toolshop-checkout-story-demo.md` |
 | Test plan | `specs/toolshop-checkout-demo-test-plan.md` |
 | Automation | `products/toolshop/specs/regression/cart/add-to-cart-demo.spec.ts`, `products/toolshop/specs/integration/orders/guest-checkout-demo.spec.ts` |
 | Run summary | `reports/SCRUM-101-demo-run.md` |
@@ -33,7 +33,7 @@ This is a short version of [QAEnd2EndPromptFile.md](QAEnd2EndPromptFile.md) for 
 
 **Prompt:**
 ```
-Read .github/agents/user-stories/SCRUM-101-toolshop-checkout-demo.md and summarise in at most
+Read .github/agents/user-stories/SCRUM-101-toolshop-checkout-story-demo.md and summarise in at most
 5 bullets: the 3 acceptance criteria, the test data and the demo constraints (happy path only,
 3–4 scenarios, Chromium only, at most 1 order, 5–10 minutes).
 ```
@@ -156,7 +156,7 @@ git@github.com:khaingo-kms/playwright-workshop.git.
 2. Work in a clone of qa/s6 (do not run git init in the workspace). Copy the artifacts into
    the same paths in the clone.
 3. Stage only:
-   - .github/agents/user-stories/SCRUM-101-toolshop-checkout-demo.md
+   - .github/agents/user-stories/SCRUM-101-toolshop-checkout-story-demo.md
    - specs/toolshop-checkout-demo-test-plan.md
    - products/toolshop/specs/regression/cart/add-to-cart-demo.spec.ts
    - products/toolshop/specs/integration/orders/guest-checkout-demo.spec.ts
@@ -187,7 +187,7 @@ Run the SCRUM-101 demo QA workflow in about 5–10 minutes, happy path only, Chr
 with at most 1 order on the shared Toolshop environment. Follow
 .github/skills/toolshop-playwright-framework/SKILL.md and reuse the existing framework.
 
-STEP 1 - Read .github/agents/user-stories/SCRUM-101-toolshop-checkout-demo.md and summarise it
+STEP 1 - Read .github/agents/user-stories/SCRUM-101-toolshop-checkout-story-demo.md and summarise it
 in 5 bullets.
 STEP 2 - Use the playwright-test-planner agent (seed products/toolshop/seed.spec.ts) to explore only
 the pages of AC1–AC3, without placing an order, and save 3–4 positive Smoke scenarios to

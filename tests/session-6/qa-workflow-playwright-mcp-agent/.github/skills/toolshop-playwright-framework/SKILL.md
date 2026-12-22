@@ -136,7 +136,7 @@ Use this mode when the user asks to run the SCRUM-101 demo workflow, unless they
    - These exist: `node_modules/`, `BASE_URL` in `.env` or the shell, `products/toolshop/seed.spec.ts`, `products/toolshop/fixtures/toolshop.fixture.ts` and `products/toolshop/flows/checkout.flow.ts`.
    - The `playwright-test` MCP server is connected. If not, ask the user to approve or reconnect it with `/mcp`.
    - If either spec file below already exists, ask before overwriting it.
-2. **Read the story** `.github/agents/user-stories/SCRUM-101-toolshop-checkout-demo.md` and summarise it in at most 5 bullets.
+2. **Read the story** `.github/agents/user-stories/SCRUM-101-toolshop-checkout-story-demo.md` and summarise it in at most 5 bullets.
 3. **Plan.** If `specs/toolshop-checkout-demo-test-plan.md` exists, reuse it. Otherwise use the `playwright-test-planner` agent with step 2 of the demo prompt file. The planner must not place an order.
 4. **Generate** with the `playwright-test-generator` agent and step 3 of the demo prompt file:
    - `products/toolshop/specs/regression/cart/add-to-cart-demo.spec.ts` (AC1)

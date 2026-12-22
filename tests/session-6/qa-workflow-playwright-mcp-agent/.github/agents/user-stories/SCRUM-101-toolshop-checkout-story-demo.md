@@ -1,6 +1,6 @@
 # User Story: SCRUM-101 - Toolshop Checkout (Demo, happy path)
 
-> Demo cut of [SCRUM-102](SCRUM-102-toolshop-checkout.md). It keeps one happy path through the checkout: a guest buys one in-stock product with Cash on Delivery. It is for showing the agent workflow (planner → generator → healer) in **5–10 minutes**. For full coverage (sign in, validation, edge cases, known issues) use SCRUM-102.
+> Demo cut of [SCRUM-102](SCRUM-102-toolshop-checkout-story.md). It keeps one happy path through the checkout: a guest buys one in-stock product with Cash on Delivery. It is for showing the agent workflow (planner → generator → healer) in **5–10 minutes**. For full coverage (sign in, validation, edge cases, known issues) use SCRUM-102.
 
 ## Story Title
 As a guest customer, I want to add a tool to my cart and complete checkout so that I can order from the Toolshop without creating an account.
