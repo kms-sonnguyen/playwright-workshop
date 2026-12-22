@@ -52,6 +52,7 @@ playwright-workshop/
     session-1/             in-class exercises (ex1–ex4) and homework for Session 1
     session-2/             broken suite (ex1–ex2), ex3, and homework for Session 2
     session-3/             shop suite (ex1), page objects (ex2), data-driven (ex3)
+    session-6/             agentic QA workflow (planner, generator, healer) and homework for Session 6
   pages/                   page objects (from Session 3)
   homework/session-N/      homework brief for each session: test cases + scoring
   prework/                 TypeScript exercises + auto-grader
@@ -109,7 +110,7 @@ Fell behind? Ask the instructor — reference solutions are shared after the exe
 
 ## Homework and grading
 
-- Homework for session *N* is in `homework/session-N/`. Submit it as a **pull request from branch `hw/sN`** in your copy of this repo, **48 hours before the next session**.
+- Homework for session *N* is in `homework/session-N/`. Submit it as a **pull request from branch `hw/sN`** in your copy of this repo, **48 hours before the next session**. Session 6 is the exception: its brief is in [`tests/session-6/homework/`](tests/session-6/homework/README.md), and your instructor sets the due date.
 - Run `npm run selfcheck` first: it compiles, lints (missing `await`, hard waits, `test.only`…), scans and runs your tests in random order.
 - Grading: automatic checks → a run against a fresh Toolshop → AI review against the session rubric with file:line evidence → **instructor approval**. Feedback arrives as a comment on your pull request within 24 hours of the deadline.
 - Don't change `playwright.config.ts` retries or timeouts to make tests pass — the grader compares it with the course template.
