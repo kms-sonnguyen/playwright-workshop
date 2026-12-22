@@ -1,6 +1,6 @@
 ---
 name: toolshop-playwright-framework
-description: How to plan, write, run and heal Playwright tests in this repo's framework (shared/ + products/toolshop/, page objects with elements = {}, the ui.toolshop.<page> registry, the toolshop fixture, CheckoutFlow, tags and annotations). Use it before creating or changing any test, page object, flow, fixture, model or helper, and before healing a failing test.
+description: How to plan, write, run and heal Playwright tests in this repo's framework (shared/ + products/toolshop/, page objects with elements = {}, the ui.toolshop.<page> registry, the toolshop fixture, CheckoutFlow, tags and annotations). Use it before creating or changing any test, page object, flow, fixture, model or helper, and before healing a failing test. Also use it when asked to run the SCRUM-101 demo workflow or to only generate the demo scripts (generate-only mode).
 ---
 
 # Toolshop Playwright framework
@@ -124,6 +124,28 @@ test.describe('AC2 – Cart Review & Update (Step 1)', {
 `npm run typecheck` needs TypeScript (`npm i -D typescript`) in this workspace.
 
 In the course repo (`playwright-workshop`), `playwright.config.ts` is the course template, which the grader compares, so do not change it. The framework has its own config, `playwright.toolshop.config.ts`. The npm scripts above already pass it; for a direct command, add `-c playwright.toolshop.config.ts`.
+
+## SCRUM-101 demo: generate-only mode
+
+Use this mode when the user asks to run the SCRUM-101 demo workflow, unless they explicitly ask for the full workflow. It writes the test plan and the two spec files into the current working tree, then stops. For this mode, these rules replace steps 4–6 of `.github/agents/user-stories/QAEnd2EndWorkflowDemoPromptFile-SCRUM-101.md` and the "Checks after writing" of the generator agent.
+
+**Git:** stay on the branch that is checked out. Do not create or switch branches, clone, stage, commit, push or open a PR. Leave the files uncommitted for the user to review.
+
+1. **Check the setup.** Stop and report what is missing; do not rebuild the framework or restore files yourself.
+   - Show the current branch with `git branch --show-current`.
+   - These exist: `node_modules/`, `BASE_URL` in `.env` or the shell, `products/toolshop/seed.spec.ts`, `products/toolshop/fixtures/toolshop.fixture.ts` and `products/toolshop/flows/checkout.flow.ts`.
+   - The `playwright-test` MCP server is connected. If not, ask the user to approve or reconnect it with `/mcp`.
+   - If either spec file below already exists, ask before overwriting it.
+2. **Read the story** `.github/agents/user-stories/SCRUM-101-toolshop-checkout-demo.md` and summarise it in at most 5 bullets.
+3. **Plan.** If `specs/toolshop-checkout-demo-test-plan.md` exists, reuse it. Otherwise use the `playwright-test-planner` agent with step 2 of the demo prompt file. The planner must not place an order.
+4. **Generate** with the `playwright-test-generator` agent and step 3 of the demo prompt file:
+   - `products/toolshop/specs/regression/cart/add-to-cart-demo.spec.ts` (AC1)
+   - `products/toolshop/specs/integration/orders/guest-checkout-demo.spec.ts` (AC2, AC3)
+   - Tell the agent, in its prompt, that this is generate-only mode: it must not run the generated tests, and must not click the final "Confirm" that places the order while it explores. Use the existing `CheckoutFlow.confirmOrder` for that step.
+5. **Check without the app:** `npm run typecheck` and `npm run test:unit`. These list the generated tests but do not run them. Fix what they report in the generated files.
+6. **Stop and report:** the current branch, the files written, the AC → TC → file table and the check results. State that the generated tests have not been run, and give the command to run them: `npm run test:toolshop` (it places one order). Do not run or heal the tests, and do not write a run summary, unless the user asks.
+
+This folder uses its own `playwright.config.ts`, so do not add `-c playwright.toolshop.config.ts`.
 
 ## Rules of the shared environment (SCRUM-102)
 
