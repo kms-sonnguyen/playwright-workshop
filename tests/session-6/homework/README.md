@@ -6,6 +6,8 @@
 In class you watched agents turn SCRUM-101, a small happy-path story, into two spec files. Now you build the
 workflow yourself, for a real-size story: **SCRUM-102 – Toolshop Cart & Checkout Process**.
 
+Use **Claude Code** or **GitHub Copilot in VS Code**, whichever you have. The task, the rules and the scoring are the same.
+
 You write the **instructions** and the agents write the tests. You are still responsible for the result: read every
 generated test as if a colleague had sent it to you for review.
 
@@ -25,12 +27,47 @@ generated test as if a colleague had sent it to you for review.
 1. Follow **Set up (once per clone)** in the Session 6 section of the course README.
 2. Fill in the `TEST_TOOLSHOP_CUSTOMER…` values in `.env`: AC3 needs a customer who can sign in. The demo accounts are
    in the user story; `…_NAME` is the full name Toolshop greets that customer with. Never commit `.env`.
-3. Start Claude Code with access to this homework folder, approve the `playwright-test` server, and check `/mcp` and
-   `/agents`:
-   ```bash
-   cd tests/session-6/qa-workflow-playwright-mcp-agent
-   claude --add-dir ../homework
-   ```
+3. Start your agent tool **from the framework folder**, not from the repo root. The agents and the MCP servers are set up
+   in that folder.
+
+### With Claude Code
+
+```bash
+cd tests/session-6/qa-workflow-playwright-mcp-agent
+claude --add-dir ../homework
+```
+
+1. Approve the `playwright-test` server when asked.
+2. Check that `/mcp` shows it as connected, and that `/agents` lists the planner, generator and healer.
+3. Paste your workflow one step at a time, or ask Claude to follow `../homework/SCRUM-102-workflow.md`.
+
+### With GitHub Copilot (VS Code)
+
+```bash
+cd tests/session-6/qa-workflow-playwright-mcp-agent
+code . ../homework/SCRUM-102-workflow.md
+```
+
+1. Check that VS Code opened the framework folder itself, so that `.github/` and `.vscode/` are at the top of the Explorer.
+2. Open the Command Palette → **Chat: Open Customizations** → **MCP Servers** (**MCP: List Servers** in some versions).
+   Start `playwright-test` if it isn't running, and approve it when asked.
+3. In the Chat view, check that the **Agent** dropdown lists `playwright-test-planner`, `playwright-test-generator` and
+   `playwright-test-healer`.
+4. Run your workflow one step at a time: choose the agent for that step in the dropdown, then paste the step's prompt.
+   For the steps without an agent (1, 4 and 6), use the built-in **Agent**. You can also run the step 4 commands in the
+   terminal yourself.
+
+### What is different
+
+| | Claude Code | GitHub Copilot |
+|---|---|---|
+| Agent files | `.claude/agents/` | `.github/agents/` |
+| MCP servers | `.mcp.json` | `.vscode/mcp.json` |
+| Choosing an agent | name it in the prompt | choose it in the **Agent** dropdown |
+| Framework skill | the same file: `.github/skills/toolshop-playwright-framework/SKILL.md` | the same file |
+
+Write prompts that work in both: use file paths instead of tool-specific commands, and tell each agent to read the
+skill file. Don't rely on the tool to load it for you.
 
 ---
 
@@ -129,6 +166,7 @@ Then, from the repo root, `npm run selfcheck -- --no-run`.
 - `tests/session-6/homework/SCRUM-102-workflow.md`: your workflow, with the run log
 - `specs/SCRUM-102-homework-test-plan.md` and the spec files, plus any page object, flow or model you added
 - A pull request description with:
+  - the tool you used (Claude Code or Copilot) and the model
   - the AC → test → file table, and any gap
   - the test results
   - the two or more things you changed from the reference workflow, and why
@@ -166,6 +204,10 @@ Then, from the repo root, `npm run selfcheck -- --no-run`.
   prompt.
 - Tell the generator what already exists (`CheckoutFlow`, `catalogue`, `guest`, `customer`, the message constants), or it
   may write it again.
+- **Copilot:** the agent files name a model. If your plan doesn't include it, choose another one in the chat's model picker.
+  Don't commit changes to the agent files.
+- **Start a new chat for each agent**, and give it the files it needs by path. It then depends on your workflow, not on what
+  was said earlier in the chat.
 - "Heal until green" is a dangerous instruction. Give the healer a limit, and say which files it may change.
 - If you see `-c playwright.toolshop.config.ts` in older instructions, leave it out: this folder uses its own
   `playwright.config.ts`.

@@ -4,11 +4,12 @@
 Session 6 homework. The task and the rules are in README.md, next to this file.
 Replace every TODO, then delete these comments.
 
-To run it, start Claude Code in tests/session-6/qa-workflow-playwright-mcp-agent with
-`claude --add-dir ../homework`, then paste one step at a time, or ask it to follow this file.
+To run it, open tests/session-6/qa-workflow-playwright-mcp-agent in Claude Code or in VS Code (Copilot), then
+paste one step at a time. README.md shows how to start each tool.
 -->
 
 **Author:** TODO
+**Tool and model:** TODO (Claude Code or GitHub Copilot)
 **Goal:** TODO (one sentence: what exists at the end that didn't exist before?)
 **User story:** `.github/agents/user-stories/SCRUM-102-toolshop-checkout-story.md`
 
